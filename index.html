@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pen friends story</title>
+<meta name="claude:search" content="An interactive English lesson around an illustrated story about two pen friends, Violet and Helen, from 1946 to the 1990s. Learners read and listen scene by scene, watch a short film, put pictures in order, practise the past simple, make choices, write a letter and collect seven stamps. Watercolour pictures on airmail blue, white and red. Also: graded reader, ESL story activity, self-study lesson.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;800&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10202e);--ink:light-dark(#152736,#eef4f8);--soft:light-dark(#e6eff6,#1b3346);--line:light-dark(#8fa9bc,#4d6b80);--blue:#1f4a6b;--red:light-dark(#b32d22,#ff8d7e);--ok:light-dark(#1c6b45,#7fd9a9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",Verdana,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,7vw,52px)}h2{font-size:clamp(28px,5vw,38px)}h3{margin:1.6em 0 .4em;font-size:19px}
+p{margin:0 0 .9em;max-width:66ch}img{display:block;width:100%;height:auto}iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#152736}
+.air{height:12px;background:repeating-linear-gradient(120deg,#b32d22 0 22px,#fff 22px 38px,#2c6793 38px 60px,#fff 60px 76px)}
+.wrap{max-width:1000px;margin:auto;padding:0 max(16px,4vw)}
+nav{background:var(--blue)}nav .wrap{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding-block:10px}
+nav a{color:#fff;text-decoration:none;text-align:center;font-size:13px;line-height:1.2;min-height:48px;display:grid;place-content:center;border:2px dashed #8fb2cb;border-radius:3px;padding:3px 1px}
+nav a.done{background:#fff;color:#1f4a6b;border-color:#fff;font-weight:800}nav a[aria-current]{outline:3px solid #ffd166;outline-offset:1px}
+main>section{padding-block:clamp(24px,4vw,48px)}[hidden]{display:none!important}
+button,.btn{font:700 16px/1.25 "Nunito Sans",Verdana,sans-serif;min-height:44px;padding:9px 16px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+button:hover{border-color:var(--ink)}button:disabled{opacity:.5;cursor:default}
+main p a,.msg a{color:var(--red);font-weight:800}.go{background:#b32d22;border-color:#b32d22;color:#fff;text-decoration:none;display:inline-block}
+:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.vote{border-bottom:1px solid var(--line);padding:14px 0}.vote p{font-weight:600;margin:0 0 8px}.vote .row{margin:0}
+.vote button{min-width:52px;text-align:center}button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.text{font-size:20px;margin-top:16px;min-height:5.5em}.text .w{font:inherit;min-height:0;padding:0;border:0;border-bottom:2px dotted var(--red);border-radius:0;background:none;color:inherit;display:inline}
+.who{font-weight:800;color:var(--red)}
+.q{background:var(--soft);padding:16px;margin-top:14px}.q p{font-weight:700}.opts{display:grid;gap:8px}
+.good{border-color:var(--ok)!important;color:var(--ok)}.bad{border-color:var(--red)!important;color:var(--red)}
+.msg{min-height:1.6em;font-weight:600;margin:10px 0 0}
+.bar{height:6px;background:var(--soft);margin-bottom:12px}.bar i{display:block;height:100%;background:#b32d22}
+#word{position:fixed;inset:auto 0 0;background:var(--blue);color:#fff;padding:16px max(16px,4vw);z-index:5}#word p{margin:0 auto;max-width:1000px}#word .row{max-width:1000px;margin:10px auto 0}#word button{background:none;color:#fff;border-color:#fff}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.pics button{padding:0;overflow:hidden}
+.line{list-style:none;padding:0 0 0 18px;margin:20px 0;border-left:4px solid var(--blue)}.line li{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;margin-bottom:12px}
+.verb{list-style-position:outside;padding-left:1.4em}.verb li{padding:10px 0;border-bottom:1px solid var(--line)}
+input,textarea{font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:6px;padding:8px 10px}
+.verb input{width:9.5em;margin:0 4px}textarea{width:100%;min-height:230px}
+.check{list-style:none;padding:0}.check li{padding-left:1.8em;position:relative}.check li::before{content:"○";position:absolute;left:0}.check .on{color:var(--ok);font-weight:700}.check .on::before{content:"✓"}
+.start{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,44px);align-items:center;margin-bottom:26px}
+details{background:var(--soft);padding:12px 16px;margin:14px 0}summary{cursor:pointer;font-weight:700;min-height:28px}
+.cert{background:var(--blue);color:#fff;padding:0 0 26px;text-align:center;margin-top:28px}.cert>*{margin-inline:auto}.cert h2{padding:26px 16px 0}.cert strong{font:400 34px/1.2 "Young Serif",Georgia,serif;display:block;overflow-wrap:anywhere;padding:0 12px}
+@media(max-width:640px){.start{grid-template-columns:1fr}nav .wrap{grid-template-columns:repeat(4,minmax(0,1fr))}.pics{grid-template-columns:1fr 1fr}.line li{grid-template-columns:88px 1fr}}
+@media(prefers-reduced-motion:no-preference){.shake{animation:s .25s}@keyframes s{30%{transform:translateX(-6px)}70%{transform:translateX(6px)}}}
+</style>
+</head>
+<body>
+<div class="air"></div>
+<nav aria-label="Lesson steps"><div class="wrap" id="nav"></div></nav>
+<main class="wrap">
+
+<section id="v-start">
+  <div class="start"><div><h1>A friend I could never forget</h1>
+  <p>It is 1946. Violet, in Britain, is waiting for a letter from a girl she has never met.</p>
+  <p>Do the seven steps in order and collect a stamp for each one. You need about 45 minutes, and you can stop and come back on the same device.</p></div>
+  <img src="scene-02.jpg" width="1200" height="675" alt="Young Violet kneels in the hallway and holds up an airmail envelope"></div>
+  <h2>First, what do you think?</h2>
+  <p>1 = no! &nbsp; 2 = not really &nbsp; 3 = maybe &nbsp; 4 = yes!</p>
+  <div id="before"></div><p class="msg" id="m-start" role="status"></p>
+  <a class="btn go" href="#story">Read the story</a>
+</section>
+
+<section id="v-story" hidden>
+  <h2>The story</h2><p>Read and listen, one picture at a time. Tap a word with a dotted line to see what it means. The full film is in the next step, <a href="#order">Order</a>, but it shows the ending.</p>
+  <div class="bar"><i id="pb"></i></div>
+  <img id="pic" width="1200" height="675" alt="">
+  <div class="text" id="text"></div>
+  <div class="row"><button id="say">Listen</button><button id="slow">Listen slowly</button></div>
+  <div class="q" id="q"></div>
+  <div class="row"><button id="prev">Back</button><button id="next" class="go">Next</button><span id="count"></span></div>
+</section>
+
+<section id="v-order" hidden>
+  <h2>Watch the film</h2><p>See the whole story in under three minutes. Then put the pictures in order.</p><iframe id="film" src="https://www.youtube-nocookie.com/embed/KF7wAQcN8Uo?enablejsapi=1&amp;rel=0&amp;playsinline=1" title="A Friend I Could Never Forget: the film" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p style="margin-top:10px"><a href="https://www.youtube.com/watch?v=KF7wAQcN8Uo" target="_blank" rel="noopener">Watch it on YouTube</a> if the film does not appear.</p><h2 style="margin-top:1.2em">Build the timeline</h2><p id="o-help"></p>
+  <div class="pics" id="pics"></div><p class="msg" id="m-order" role="status"></p>
+  <ol class="line" id="line"></ol>
+  <button id="o-again">Start again</button>
+</section>
+
+<section id="v-verbs" hidden>
+  <h2>Past simple detective</h2><p>Write each verb in the past simple. Three of them end in <b>-ed</b>. The other five are irregular.</p>
+  <ol class="verb" id="verbs"></ol>
+  <div class="row"><button class="go" id="v-check">Check my answers</button></div><p class="msg" id="m-verbs" role="status"></p>
+</section>
+
+<section id="v-choose" hidden>
+  <h2>What would you do?</h2><p>You are Violet. There is no wrong choice. See what might happen, then compare it with the story.</p>
+  <div id="choices"></div>
+  <h2 style="margin-top:1.4em">And today, online?</h2><p>You have a new online pen friend. You have never met. Is it a good idea to do this?</p>
+  <div id="safe"></div><p class="msg" id="m-choose" role="status"></p>
+</section>
+
+<section id="v-write" hidden>
+  <h2>Write a letter</h2><p>Write to Helen, to Violet, or to a new pen friend in another country. Aim for 40 words or more.</p>
+  <label for="letter"><b>Your letter</b></label><textarea id="letter" placeholder="Dear …,"></textarea>
+  <ul class="check" id="checks"></ul>
+  <details><summary>Help me start</summary><p>My name is … · I live in … with … · I loved the part when … · It made me feel … because … · I'd love to hear about … · What did you …? · Write back soon!</p></details>
+  <details><summary>Show me an example</summary><p>Dear Helen,<br>My name is Karim and I'm sixteen. I live by the sea with my parents and two sisters. Last week I read your story. I loved the part when you met Violet at the airport, because you knew her face at once. Did you cry? I'd love to hear about your town.<br>Write back soon!<br>Karim</p></details>
+  <div class="row"><button class="go" id="w-done">My letter is ready</button><button id="copy">Copy my letter</button></div><p class="msg" id="m-write" role="status"></p>
+  <h3>Say it</h3><p>Read your letter aloud. If you have a phone, record yourself with its recorder, listen, and try once more.</p>
+</section>
+
+<section id="v-finish" hidden>
+  <h2>Has your opinion changed?</h2><p>Vote again on the same three sentences.</p><div id="after"></div>
+  <h3><label for="opinion">Does the story match your opinion about pen friends?</label></h3>
+  <p>Give your opinion and two moments from the story. Begin: <i>The story matches / doesn't match my opinion because … For example, when … It also shows that …</i></p>
+  <textarea id="opinion" style="min-height:150px"></textarea>
+  <div class="row"><button class="go" id="f-done">Finish</button></div><p class="msg" id="m-finish" role="status"></p>
+  <h3><label for="name">Your name, for the certificate</label></h3><input id="name" maxlength="40" autocomplete="off">
+  <div class="cert" id="cert"><div class="air"></div><h2 id="c-title"></h2><strong id="c-name"></strong><p id="c-text"></p></div>
+  <div class="row"><button id="reset">Clear everything on this device</button></div>
+</section>
+</main>
+<div id="word" role="dialog" aria-label="Word meaning" hidden><p id="w-text"></p><div class="row"><button id="w-say">Hear it</button><button id="w-close">Close</button></div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),KEY='penfriends1';
+const VIEWS=[['start','Think'],['story','Read'],['order','Order'],['verbs','Verbs'],['choose','Choose'],['write','Write'],['finish','Finish']];
+const VOTES=['You can be best friends with someone you have never met.','A letter is better than a text message.',"Friendships between two countries don't last."];
+// t: lines [voice, words]; {word|meaning} is tappable. q: [question, options, index of right answer (-1 = prediction), feedback]
+const STORY=[
+{a:'Young Violet writes at a kitchen table on a rainy day',t:[['V','The year was 1946. The war was over, but life in Britain was {grey|dull and sad, without colour}, and no one had any money. One day, I saw an {advert|a short notice in a newspaper} for {pen friends|friends who write letters to each other}. So I wrote a letter.']]},
+{a:'Violet holds up an airmail envelope with joy',t:[['V','I waited and waited. I checked {the post|letters and parcels that come to your house} every day. Then, at last, a letter arrived from America!']],q:['How did Violet feel while she was waiting?',["She wasn't interested.",'She really wanted an answer.','She was angry with Helen.'],1,'She checked the post every day.']},
+{a:'Helen, sixteen, writes by a sunny window',t:[['H',"Dear Violet, my name is Helen and I'm sixteen. I live with my parents in Massachusetts. I'd love to hear about your life in Britain."]]},
+{a:'Violet writes at night and imagines an American street',t:[['V','Her world sounded so {bright|full of light and colour} and different from mine. I {picked up|took in my hand} my pen and wrote back.']]},
+{a:"Violet reads a letter to her family by the fire",t:[['V',"Soon we were writing all the time, about work, boyfriends and dances. My whole family {gathered round|came close together} to hear Helen's news."]],q:["Who enjoyed Helen's letters?",['Only Violet','Violet and her mum','Violet and all her family'],2,'“My whole family gathered round.”']},
+{a:'An album with wedding and baby photos',t:[['V',"The years passed. We both got married. We sent wedding photos, then baby photos. Sometimes I was too busy to write, but Helen's letters always came. My mum called her Old {Faithful|always there for you}."]]},
+{a:'Violet, now older, writes beside a tall stack of letters',t:[['V',"Our children grew up, and soon we were {sharing|showing to each other} photos of our grandchildren. {Thirty-eight|38} years of letters, and we had never met! So I wrote to her: I've done it at last!"]],q:['What do you think Violet has done?',['She has bought a plane ticket.','She has written a book.','She has moved house.'],-1,'Read on to find out.']},
+{a:'Violet looks out of an aeroplane window',t:[['V','A few weeks later, I got on a plane to America. I was so {nervous|a little afraid of what will happen}, and so excited.']]},
+{a:'Violet and Helen hug at the airport',t:[['V','I looked at all the faces. One woman gave me a big smile.'],['H','Violet?'],['V',"Helen? We {hugged|put our arms around} each other. We couldn't believe it!"]],q:['In about which year did they meet?',['1956','1984','1996'],1,'1946 + 38 years = 1984.']},
+{a:'The two friends laugh and cook in a kitchen',t:[['V','Helen taught me how to {can|put food in jars or tins to keep it} tomatoes. I cooked her a roast with {Yorkshire pudding|a British food made from eggs, flour and milk, eaten with roast meat}. We laughed for whole afternoons.'],['H',"It's like meeting a sister."]]},
+{a:'Violet on the telephone, thinking of two boys playing',t:[['V','Three weeks went by. Then my husband, Dennis, phoned. I could hear my grandsons playing, and suddenly I {missed|felt sad because I was far from} home. Helen drove me to the airport, and we kissed goodbye.']],q:['Why did Violet go home?',['She was tired of Helen.','She missed her family.','She had no money left.'],1,'She heard her grandsons and suddenly missed home.']},
+{a:'Older Helen writes beside a jar of coins and a toy London bus',t:[['H',"It was wonderful to meet you. I'm {saving|keeping money for later} for my trip to Britain. Until then, it's back to pen and paper!"]],q:['What do you think will happen next?',['Helen will visit Britain.','They will stop writing.','Something will go wrong.'],-1,'Keep your idea in mind. Read on.']},
+{a:'Violet stands in a winter hallway with a white envelope',t:[['V','At Christmas, I sent Helen a card. But no card came back. In January, a letter arrived. It was from her husband, John.'],['J',"I'm afraid I've got some sad news."]],q:['What does Violet understand from this letter?',['Helen is angry with her.','Helen has moved.','Helen has died.'],2,'The story never says it directly. The missing card, John\'s letter and the “sad news” tell us.']},
+{a:'Violet in a spring garden with a bundle of letters',t:[['V',"For fifty years, Helen and I were part of each other's lives. Every time the post arrives, I think of her. I'm so glad we met."]]}];
+const CAP=['1946: Violet writes to find a pen friend','A letter arrives from America','Helen, 16, introduces herself','Violet writes back at night','The family listens to the news','Wedding photos, then baby photos','“I\'ve done it at last!”','Violet flies to America','About 1984: they meet at the airport','Tomatoes, a roast and laughter','Dennis phones; Violet misses home','Helen is saving for a trip to Britain','January: a letter from John','About 50 years of friendship to remember'];
+const ROUNDS=[[0,5,'The first letters'],[5,9,'Growing up and meeting'],[9,14,'Together, and after']];
+const SHUF=[[3,0,4,2,1],[8,5,7,6],[12,10,13,9,11]];
+const VERBS=[['In 1946, Violet','write','to find a pen friend.','wrote'],["Helen's letter came, and Violet",'tear','it open.','tore'],['The two girls','become','close friends.','became'],['The family listened while Violet','read','the news aloud.','read'],['At the airport, the two friends','hug','each other.','hugged'],['Violet','cook','a roast for Helen.','cooked'],['Three weeks later, Dennis','phone','from Britain.','phoned'],['At Christmas, Violet','send','Helen a card.','sent']];
+const HINT={wrote:'It changes its vowel: wr_te.',tore:'It rhymes with “more”.',became:'Think of come → came.',read:'The spelling doesn\'t change, but we say it like “red”.',hugged:'Double the last letter, then add -ed.',cooked:'Just add -ed.',phoned:'It already ends in e, so add only -d.',sent:'Change the last letter.'};
+const CHOICE=[['You wrote to America three weeks ago. No answer. What do you do?',[['Wait and check the post','You check every morning. It is hard, but one day there is an envelope.'],['Write again','Two letters may cross the sea together. Your new friend may have two to answer!'],['Give up','The letter may still come, and you may be surprised.']],'Violet waited, and checked the post every day.'],
+['You have been writing for 38 years, but you have never met. What do you do?',[['Buy a ticket and go','You are nervous. What if she is different from her letters?'],['Invite her to your home','You clean the whole house and wait for her answer.'],['Keep writing','The letters are lovely, but you always wonder about her voice.']],'Violet got on a plane, and Helen was waiting with a big smile.'],
+['You are having a wonderful time in America. Then you hear your grandsons on the phone. What do you do?',[['Go home now','Saying goodbye is hard, but you have your family and a friend for life.'],['Stay one more week','You laugh a lot, but you think of home every evening.'],['Tell Helen how you feel','She listens. She has a family too, so she understands.']],'Violet went home, and the letters started again.']];
+const SAFE=[['Talk about school, music and food',1,'Yes. These are good topics, and they tell nobody where to find you.'],['Send your home address in the first week',0,'Better not. Keep your address, school name and phone number private.'],['Tell a parent or teacher about your new friend',1,'Yes. Someone you trust can help if something feels wrong.'],['Go alone to meet them',0,'No. You can\'t be sure who they are. If you ever meet, go with an adult you trust, in a public place.']];
+
+const blank=()=>({b:{},a:{},done:{},i:0,ans:{},o:0,v:{},c:{},s:{},letter:'',opinion:'',name:''});
+let S=blank();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(()=>S)};
+const stamp=k=>{if(!S.done[k]){S.done[k]=1}save();nav();cert()};
+const view=()=>{const h=location.hash.slice(1);return VIEWS.some(v=>v[0]===h)?h:'start'};
+function nav(){const c=view();$('nav').innerHTML=VIEWS.map(([k,n])=>`<a href="#${k}" class="${S.done[k]?'done':''}" ${c===k?'aria-current="step"':''}>${S.done[k]?'✓ ':''}${n}</a>`).join('')}
+function show(){stop();$('word').hidden=true;VIEWS.forEach(([k])=>$('v-'+k).hidden=k!==view());nav();scrollTo(0,0)}
+const nextLink=(k,n)=>` <a href="#${k}">${n}</a>`;
+
+// speech
+const synth=window.speechSynthesis;
+const tape=new Audio();
+function play(rate){stop();tape.src=`voice-${String(S.i+1).padStart(2,'0')}.mp3`;tape.playbackRate=tape.defaultPlaybackRate=rate;tape.play().catch(()=>{if(tape.error)speak(lines(),rate*.9)})}
+function stop(){tape.pause();try{$('film').contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','https://www.youtube-nocookie.com')}catch(e){}try{synth?.cancel()}catch(e){}}
+function speak(lines,rate){if(!synth)return;stop();const vs=synth.getVoices();for(const [w,t] of lines){const u=new SpeechSynthesisUtterance(t),l=w==='V'?'en-GB':'en-US';u.lang=l;u.rate=rate;u.pitch=w==='J'?.7:w==='H'?1.1:1;const v=vs.find(x=>x.lang.replace('_','-')===l);if(v)u.voice=v;synth.speak(u)}}
+const plain=s=>s.replace(/\{([^|]+)\|[^}]+\}/g,'$1');
+if(!synth)$('w-say').hidden=true;
+
+// votes
+function votes(id,k){$(id).innerHTML=VOTES.map((t,i)=>`<div class="vote"><p>${t}</p><div class="row">${[1,2,3,4].map(n=>`<button data-i="${i}" data-n="${n}" aria-label="${n}: ${t}" aria-pressed="${S[k][i]===n}">${n}</button>`).join('')}${k==='a'&&S.b[i]?`<span>Before: ${S.b[i]}</span>`:''}</div></div>`).join('')}
+function vote(id,k){$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i,n=b.dataset.n;S[k][i]=+n;if(k==='b'&&Object.keys(S.b).length===3){stamp('start');$('m-start').textContent='First stamp! Now read the story.'}save();votes('before','b');votes('after','a');$(id).querySelector(`[data-i="${i}"][data-n="${n}"]`).focus()}}
+vote('before','b');vote('after','a');
+
+// story
+const NAME={V:'Violet',H:'Helen',J:'John'};
+function story(){const i=S.i,s=STORY[i];$('pic').src=`scene-${String(i+1).padStart(2,'0')}.jpg`;$('pic').alt=s.a;$('pb').style.width=(i+1)/14*100+'%';$('count').textContent=`Scene ${i+1} of 14`;
+$('text').innerHTML=s.t.map(([w,t])=>`<p><span class="who">${NAME[w]}:</span> ${t.replace(/\{([^|]+)\|([^}]+)\}/g,'<button class="w" data-m="$2">$1</button>')}</p>`).join('');
+const q=s.q,g=S.ans[i];$('q').hidden=!q;const ok=!q||(g!==undefined&&(q[2]<0||g===q[2]));
+if(q)$('q').innerHTML=`<p>${q[0]}</p><div class="opts">${q[1].map((o,n)=>`<button data-n="${n}" class="${g===n?(q[2]<0||n===q[2]?'good':'bad'):''}">${o}</button>`).join('')}</div><p class="msg" role="status">${g===undefined?'':ok?(q[2]<0?'Good idea. ':'Yes! ')+q[3]:'Not quite. Read the lines again and try another answer.'}</p>`;
+$('prev').disabled=!i;$('next').disabled=!ok;$('next').textContent=i===13?'Finish the story':'Next'}
+$('q').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.ans[S.i]=+b.dataset.n;save();story();$('q').querySelector(`[data-n="${b.dataset.n}"]`).focus()};
+const move=d=>{stop();$('word').hidden=true;if(d>0&&S.i===13){stamp('story');S.i=0;save();story();location.hash='order';return}S.i=Math.max(0,Math.min(13,S.i+d));save();story();$('v-story').scrollIntoView()};
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+const lines=()=>STORY[S.i].t.map(([w,t])=>[w,plain(t)]);
+$('say').onclick=()=>play(1);$('slow').onclick=()=>play(.75);
+let word='';$('text').onclick=e=>{const b=e.target.closest('.w');if(!b)return;word=b.textContent;$('w-text').textContent=`${word}: ${b.dataset.m}`;$('word').hidden=false};
+$('w-say').onclick=()=>speak([['V',word]],.8);$('w-close').onclick=()=>$('word').hidden=true;
+addEventListener('keydown',e=>{if(e.key==='Escape')$('word').hidden=true});
+
+// timeline
+const li=n=>`<li><img src="scene-${String(n+1).padStart(2,'0')}.jpg" width="1200" height="675" alt=""><span>${CAP[n]}</span></li>`;
+function order(){const r=ROUNDS.findIndex(x=>S.o<x[1]);$('line').innerHTML=CAP.slice(0,S.o).map((c,n)=>li(n)).join('');$('o-again').hidden=!S.o;
+if(r<0){$('pics').innerHTML='';$('o-help').textContent='Your timeline is complete. Use it to retell the story aloud in six sentences.';return}
+$('o-help').textContent=`Part ${r+1} of 3: ${ROUNDS[r][2]}. Which picture comes ${S.o===ROUNDS[r][0]?'first':'next'}? Tap it.`;
+$('pics').innerHTML=SHUF[r].filter(n=>n>=S.o).map(n=>`<button data-n="${n}"><img src="scene-${String(n+1).padStart(2,'0')}.jpg" width="1200" height="675" alt="${STORY[n].a}"></button>`).join('')}
+$('pics').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;if(n===S.o){S.o++;$('m-order').textContent='Yes! '+CAP[n]+'.';if(S.o===14){stamp('order');$('m-order').innerHTML='Timeline finished. You have a new stamp!'+nextLink('verbs','Go to the verbs')}save();order()}else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('m-order').textContent='Not yet. Something happens before that.'}};
+$('o-again').onclick=()=>{S.o=0;$('m-order').textContent='';save();order()};
+
+// verbs
+$('verbs').innerHTML=VERBS.map(([a,v,b],i)=>`<li>${a} <input id="verb${i}" data-i="${i}" aria-label="${v}, past simple" placeholder="${v}" autocapitalize="none" autocomplete="off" spellcheck="false"> ${b}<div class="msg" id="vm${i}"></div></li>`).join('');
+$('verbs').oninput=e=>{const i=e.target.dataset.i;S.v[i]=e.target.value;e.target.className='';$('vm'+i).textContent='';save()};
+$('v-check').onclick=()=>{let n=0;VERBS.forEach((x,i)=>{const f=$('verb'+i),ok=f.value.trim().toLowerCase()===x[3];n+=ok;f.className=ok?'good':'bad';$('vm'+i).textContent=ok&&x[3]!=='read'?'':HINT[x[3]]});$('m-verbs').textContent=`${n} of 8 correct.`+(n<8?' Use the hints and check again.':'');if(n===8){stamp('verbs');$('m-verbs').innerHTML='All 8 correct. New stamp!'+nextLink('choose','What would you do?')}};
+
+// choices
+function choose(){$('choices').innerHTML=CHOICE.map(([q,o,s],i)=>{const g=S.c[i];return`<div class="q"><p>${q}</p><div class="opts">${o.map((x,n)=>`<button data-i="${i}" data-n="${n}" aria-pressed="${g===n}">${x[0]}</button>`).join('')}</div>${g===undefined?'':`<p class="msg">${o[g][1]}</p><p style="font-weight:400;margin:6px 0 0"><b>In the story:</b> ${s}</p>`}</div>`}).join('');
+$('safe').innerHTML=SAFE.map(([q,ok,f],i)=>{const g=S.s[i];return`<div class="vote"><p>${q}</p><div class="row">${[['Good idea',1],['Bad idea',0]].map(([t,n])=>`<button data-i="${i}" data-n="${n}" aria-label="${t}: ${q}" class="${g===n?(n===ok?'good':'bad'):''}">${t}</button>`).join('')}</div>${g===undefined?'':`<div class="msg">${f}</div>`}</div>`}).join('')}
+const pick=(id,k)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;const {i,n}=b.dataset;S[k][i]=+n;save();choose();$(id).querySelector(`[data-i="${i}"][data-n="${n}"]`).focus();if(Object.keys(S.c).length===3&&SAFE.every((x,j)=>S.s[j]===x[1])){stamp('choose');$('m-choose').innerHTML='New stamp!'+nextLink('write','Write your letter')}else if(Object.keys(S.s).length===4)$('m-choose').textContent='Read the advice and change any red answers. Make all three choices too.'};
+pick('choices','c');pick('safe','s');
+
+// letter
+const words=t=>(t.trim().match(/\S+/g)||[]).length;
+const TEST=[['It begins with a greeting (Dear …)',t=>/^\s*(dear|hello|hi)\b/i.test(t)],['It has 40 words or more',t=>words(t)>=40],['It asks a question',t=>t.includes('?')],['It ends with a goodbye',t=>/(write (back )?soon|best wishes|love,|yours|your (new )?(pen )?friend|bye|take care|see you)/i.test(t.slice(-120))]];
+function letter(){const t=S.letter;$('checks').innerHTML=TEST.map(([n,f],i)=>`<li class="${f(t)?'on':''}">${n}${i===1?` (${words(t)} now)`:''}</li>`).join('')}
+$('letter').oninput=e=>{S.letter=e.target.value;save();letter()};
+$('w-done').onclick=()=>{const n=TEST.filter(x=>!x[1](S.letter)).length;if(n)$('m-write').textContent=`Almost. Look at the list: ${n} ${n===1?'thing is':'things are'} missing.`;else{stamp('write');$('m-write').innerHTML='New stamp! Read it once more and check your past verbs.'+nextLink('finish','Last step')}};
+$('copy').onclick=()=>{const f=()=>{$('letter').select();$('m-write').textContent='Your letter is selected. Copy it now.'};try{navigator.clipboard.writeText(S.letter).then(()=>$('m-write').textContent='Copied. You can paste it in a message to your teacher.',f)}catch(e){f()}};
+
+// finish
+$('opinion').oninput=e=>{S.opinion=e.target.value;save()};$('name').oninput=e=>{S.name=e.target.value;save();cert()};
+$('f-done').onclick=()=>{if(Object.keys(S.a).length<3)$('m-finish').textContent='Vote on all three sentences first.';else if(words(S.opinion)<20)$('m-finish').textContent='Write a little more: your opinion and two moments (20 words or more).';else{stamp('finish');$('m-finish').textContent=VIEWS.every(v=>S.done[v[0]])?'Well done! You have all seven stamps.':'Well done. New stamp! Now go back for the ones you missed.'}};
+function cert(){const n=VIEWS.filter(v=>S.done[v[0]]).length;$('c-title').textContent=n===7?'Seven stamps collected':`${n} of 7 stamps collected`;$('c-name').textContent=n===7?(S.name||'Write your name above'):'';$('c-text').textContent=n===7?'finished the pen friends story. Take a screenshot to keep it or show your teacher.':'Still to do: '+VIEWS.filter(v=>!S.done[v[0]]).map(v=>v[1]).join(', ')+'.'}
+let sure=false;$('reset').onclick=()=>{if(!sure){sure=true;$('reset').textContent='Tap again to delete all your answers';return}sure=false;$('reset').textContent='Clear everything on this device';S=blank();save();draw();location.hash='start'};
+
+function draw(){votes('before','b');votes('after','a');story();order();VERBS.forEach((x,i)=>{$('verb'+i).value=S.v[i]||'';$('verb'+i).className='';$('vm'+i).textContent=''});choose();$('letter').value=S.letter;$('opinion').value=S.opinion;$('name').value=S.name;letter();cert();document.querySelectorAll('[id^=m-]').forEach(e=>e.textContent='');show()}
+function boot(d){let old=null;try{old=JSON.parse(localStorage.getItem(KEY))}catch(e){}S=Object.assign(blank(),old||{},d&&d.done?d:{});draw()}
+addEventListener('hashchange',show);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
