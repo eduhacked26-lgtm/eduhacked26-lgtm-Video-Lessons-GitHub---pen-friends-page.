@@ -33,7 +33,7 @@ main p a,.msg a{color:var(--red);font-weight:800}.go{background:#b32d22;border-c
 .good{border-color:var(--ok)!important;color:var(--ok)}.bad{border-color:var(--red)!important;color:var(--red)}
 .msg{min-height:1.6em;font-weight:600;margin:10px 0 0}
 .bar{height:6px;background:var(--soft);margin-bottom:12px}.bar i{display:block;height:100%;background:#b32d22}
-#word{position:fixed;inset:auto 0 0;background:var(--blue);color:#fff;padding:16px max(16px,4vw);z-index:5}#word p{margin:0 auto;max-width:1000px}#word .row{max-width:1000px;margin:10px auto 0}#word button{background:none;color:#fff;border-color:#fff}
+#word{position:absolute;width:min(300px,calc(100vw - 24px));background:var(--blue);color:#fff;padding:14px 16px;border-radius:8px;z-index:5;box-shadow:0 6px 24px #0006}#word p{margin:0}#w-name{font:400 23px/1.2 "Young Serif",Georgia,serif}#w-ipa{font-family:"Segoe UI","Noto Sans","Lucida Sans Unicode",sans-serif;opacity:.9}#word #w-text{margin-top:6px}#word .row{margin:10px 0 0}#word button{background:none;color:#fff;border-color:#fff}.text .w:hover,.text .w.on{background:var(--soft);border-bottom-style:solid}
 .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.pics button{padding:0;overflow:hidden}
 .line{list-style:none;padding:0 0 0 18px;margin:20px 0;border-left:4px solid var(--blue)}.line li{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;margin-bottom:12px}
 .verb{list-style-position:outside;padding-left:1.4em}.verb li{padding:10px 0;border-bottom:1px solid var(--line)}
@@ -64,7 +64,7 @@ details{background:var(--soft);padding:12px 16px;margin:14px 0}summary{cursor:po
 </section>
 
 <section id="v-story" hidden>
-  <h2>The story</h2><p>Read and listen, one picture at a time. Tap a word with a dotted line to see what it means. The full film is in the next step, <a href="#order">Order</a>, but it shows the ending.</p>
+  <h2>The story</h2><p>Read and listen, one picture at a time. Point at a word with a dotted line, or tap it, to see what it means and how to say it. The full film is in the next step, <a href="#order">Order</a>, but it shows the ending.</p>
   <div class="bar"><i id="pb"></i></div>
   <img id="pic" width="1200" height="675" alt="">
   <div class="text" id="text"></div>
@@ -100,7 +100,7 @@ details{background:var(--soft);padding:12px 16px;margin:14px 0}summary{cursor:po
   <details><summary>Help me start</summary><p>My name is … · I live in … with … · I loved the part when … · It made me feel … because … · I'd love to hear about … · What did you …? · Write back soon!</p></details>
   <details><summary>Show me an example</summary><p>Dear Helen,<br>My name is Karim and I'm sixteen. I live by the sea with my parents and two sisters. Last week I read your story. I loved the part when you met Violet at the airport, because you knew her face at once. Did you cry? I'd love to hear about your town.<br>Write back soon!<br>Karim</p></details>
   <div class="row"><button class="go" id="w-done">My letter is ready</button><button id="copy">Copy my letter</button></div><p class="msg" id="m-write" role="status"></p>
-  <h3>Say it</h3><p>Read your letter aloud. If you have a phone, record yourself with its recorder, listen, and try once more.</p>
+  <h3>Say it</h3><p>Read your letter aloud. If you have a phone, record yourself with its recorder, listen, and try once more.</p><p><a href="speak.html">Say it with feeling</a>: read ten sentences aloud and copy the melody.</p>
 </section>
 
 <section id="v-finish" hidden>
@@ -114,29 +114,29 @@ details{background:var(--soft);padding:12px 16px;margin:14px 0}summary{cursor:po
   <div class="row"><button id="reset">Clear everything on this device</button></div>
 </section>
 </main>
-<div id="word" role="dialog" aria-label="Word meaning" hidden><p id="w-text"></p><div class="row"><button id="w-say">Hear it</button><button id="w-close">Close</button></div></div>
+<div id="word" role="dialog" aria-label="Word meaning" hidden><p id="w-name"></p><p id="w-ipa"></p><p id="w-text"></p><div class="row"><button id="w-say">Hear it</button><button id="w-close">Close</button></div></div>
 
 <script>
 {
 const $=i=>document.getElementById(i),KEY='penfriends1';
 const VIEWS=[['start','Think'],['story','Read'],['order','Order'],['verbs','Verbs'],['choose','Choose'],['write','Write'],['finish','Finish']];
 const VOTES=['You can be best friends with someone you have never met.','A letter is better than a text message.',"Friendships between two countries don't last."];
-// t: lines [voice, words]; {word|meaning} is tappable. q: [question, options, index of right answer (-1 = prediction), feedback]
+// t: lines [voice, words]; {word|meaning|phonetics} opens a card. q: [question, options, index of right answer (-1 = prediction), feedback]
 const STORY=[
-{a:'Young Violet writes at a kitchen table on a rainy day',t:[['V','The year was 1946. The war was over, but life in Britain was {grey|dull and sad, without colour}, and no one had any money. One day, I saw an {advert|a short notice in a newspaper} for {pen friends|friends who write letters to each other}. So I wrote a letter.']]},
-{a:'Violet holds up an airmail envelope with joy',t:[['V','I waited and waited. I checked {the post|letters and parcels that come to your house} every day. Then, at last, a letter arrived from America!']],q:['How did Violet feel while she was waiting?',["She wasn't interested.",'She really wanted an answer.','She was angry with Helen.'],1,'She checked the post every day.']},
+{a:'Young Violet writes at a kitchen table on a rainy day',t:[['V','The year was 1946. The {war|a time when countries fight each other|wɔː} was {over|finished|ˈəʊvə}, but life in Britain was {grey|dull and sad, without colour|ɡreɪ}, and no one had any money. One day, I saw an {advert|a short notice in a newspaper|ˈædvɜːt} for {pen friends|friends who write letters to each other|ˈpen frendz}. So I wrote a letter.']]},
+{a:'Violet holds up an airmail envelope with joy',t:[['V','I waited and waited. I checked {the post|letters and parcels that come to your house|ðə ˈpəʊst} every day. Then, at last, a letter arrived from America!']],q:['How did Violet feel while she was waiting?',["She wasn't interested.",'She really wanted an answer.','She was angry with Helen.'],1,'She checked the post every day.']},
 {a:'Helen, sixteen, writes by a sunny window',t:[['H',"Dear Violet, my name is Helen and I'm sixteen. I live with my parents in Massachusetts. I'd love to hear about your life in Britain."]]},
-{a:'Violet writes at night and imagines an American street',t:[['V','Her world sounded so {bright|full of light and colour} and different from mine. I {picked up|took in my hand} my pen and wrote back.']]},
-{a:"Violet reads a letter to her family by the fire",t:[['V',"Soon we were writing all the time, about work, boyfriends and dances. My whole family {gathered round|came close together} to hear Helen's news."]],q:["Who enjoyed Helen's letters?",['Only Violet','Violet and her mum','Violet and all her family'],2,'“My whole family gathered round.”']},
-{a:'An album with wedding and baby photos',t:[['V',"The years passed. We both got married. We sent wedding photos, then baby photos. Sometimes I was too busy to write, but Helen's letters always came. My mum called her Old {Faithful|always there for you}."]]},
-{a:'Violet, now older, writes beside a tall stack of letters',t:[['V',"Our children grew up, and soon we were {sharing|showing to each other} photos of our grandchildren. {Thirty-eight|38} years of letters, and we had never met! So I wrote to her: I've done it at last!"]],q:['What do you think Violet has done?',['She has bought a plane ticket.','She has written a book.','She has moved house.'],-1,'Read on to find out.']},
-{a:'Violet looks out of an aeroplane window',t:[['V','A few weeks later, I got on a plane to America. I was so {nervous|a little afraid of what will happen}, and so excited.']]},
-{a:'Violet and Helen hug at the airport',t:[['V','I looked at all the faces. One woman gave me a big smile.'],['H','Violet?'],['V',"Helen? We {hugged|put our arms around} each other. We couldn't believe it!"]],q:['In about which year did they meet?',['1956','1984','1996'],1,'1946 + 38 years = 1984.']},
-{a:'The two friends laugh and cook in a kitchen',t:[['V','Helen taught me how to {can|put food in jars or tins to keep it} tomatoes. I cooked her a roast with {Yorkshire pudding|a British food made from eggs, flour and milk, eaten with roast meat}. We laughed for whole afternoons.'],['H',"It's like meeting a sister."]]},
-{a:'Violet on the telephone, thinking of two boys playing',t:[['V','Three weeks went by. Then my husband, Dennis, phoned. I could hear my grandsons playing, and suddenly I {missed|felt sad because I was far from} home. Helen drove me to the airport, and we kissed goodbye.']],q:['Why did Violet go home?',['She was tired of Helen.','She missed her family.','She had no money left.'],1,'She heard her grandsons and suddenly missed home.']},
-{a:'Older Helen writes beside a jar of coins and a toy London bus',t:[['H',"It was wonderful to meet you. I'm {saving|keeping money for later} for my trip to Britain. Until then, it's back to pen and paper!"]],q:['What do you think will happen next?',['Helen will visit Britain.','They will stop writing.','Something will go wrong.'],-1,'Keep your idea in mind. Read on.']},
-{a:'Violet stands in a winter hallway with a white envelope',t:[['V','At Christmas, I sent Helen a card. But no card came back. In January, a letter arrived. It was from her husband, John.'],['J',"I'm afraid I've got some sad news."]],q:['What does Violet understand from this letter?',['Helen is angry with her.','Helen has moved.','Helen has died.'],2,'The story never says it directly. The missing card, John\'s letter and the “sad news” tell us.']},
-{a:'Violet in a spring garden with a bundle of letters',t:[['V',"For fifty years, Helen and I were part of each other's lives. Every time the post arrives, I think of her. I'm so glad we met."]]}];
+{a:'Violet writes at night and imagines an American street',t:[['V','Her world sounded so {bright|full of light and colour|braɪt} and different from mine. I {picked up|took in my hand|ˌpɪkt ˈʌp} my pen and wrote back.']]},
+{a:"Violet reads a letter to her family by the fire",t:[['V',"Soon we were writing all the time, about work, boyfriends and dances. My whole family {gathered round|came close together|ˌɡæðəd ˈraʊnd} to hear Helen's news."]],q:["Who enjoyed Helen's letters?",['Only Violet','Violet and her mum','Violet and all her family'],2,'“My whole family gathered round.”']},
+{a:'An album with wedding and baby photos',t:[['V',"The years passed. We both got married. We sent {wedding|the day when two people get married|ˈwedɪŋ} photos, then baby photos. Sometimes I was too busy to write, but Helen's letters always came. My mum called her Old {Faithful|always there for you|ˈfeɪθfl}."]]},
+{a:'Violet, now older, writes beside a tall stack of letters',t:[['V',"Our children {grew up|became adults|ˌɡruː ˈʌp}, and soon we were {sharing|showing to each other|ˈʃeərɪŋ} photos of our {grandchildren|the children of your son or daughter|ˈɡræntʃɪldrən}. {Thirty-eight|38|ˌθɜːti ˈeɪt} years of letters, and we had never met! So I wrote to her: I've done it at last!"]],q:['What do you think Violet has done?',['She has bought a plane ticket.','She has written a book.','She has moved house.'],-1,'Read on to find out.']},
+{a:'Violet looks out of an aeroplane window',t:[['V','A few weeks later, I got on a plane to America. I was so {nervous|a little afraid of what will happen|ˈnɜːvəs}, and so excited.']]},
+{a:'Violet and Helen hug at the airport',t:[['V','I looked at all the faces. One woman gave me a big smile.'],['H','Violet?'],['V',"Helen? We {hugged|put our arms around|hʌɡd} each other. We couldn't {believe|think that something is true|bɪˈliːv} it!"]],q:['In about which year did they meet?',['1956','1984','1996'],1,'1946 + 38 years = 1984.']},
+{a:'The two friends laugh and cook in a kitchen',t:[['V','Helen {taught|past of “teach”: helped me to learn|tɔːt} me how to {can|put food in jars or tins to keep it|kæn} tomatoes. I cooked her a {roast|meat cooked in the oven|rəʊst} with {Yorkshire pudding|a British food made from eggs, flour and milk, eaten with roast meat|ˌjɔːkʃə ˈpʊdɪŋ}. We laughed for whole afternoons.'],['H',"It's like meeting a sister."]]},
+{a:'Violet on the telephone, thinking of two boys playing',t:[['V','Three weeks went by. Then my husband, Dennis, phoned. I could hear my {grandsons|the sons of your son or daughter|ˈɡrænsʌnz} playing, and {suddenly|quickly and as a surprise|ˈsʌdnli} I {missed|felt sad because I was far from|mɪst} home. Helen drove me to the airport, and we kissed goodbye.']],q:['Why did Violet go home?',['She was tired of Helen.','She missed her family.','She had no money left.'],1,'She heard her grandsons and suddenly missed home.']},
+{a:'Older Helen writes beside a jar of coins and a toy London bus',t:[['H',"It was {wonderful|very, very good|ˈwʌndəfl} to meet you. I'm {saving|keeping money for later|ˈseɪvɪŋ} for my trip to Britain. Until then, it's back to pen and paper!"]],q:['What do you think will happen next?',['Helen will visit Britain.','They will stop writing.','Something will go wrong.'],-1,'Keep your idea in mind. Read on.']},
+{a:'Violet stands in a winter hallway with a white envelope',t:[['V','At Christmas, I sent Helen a card. But no card came back. In January, a letter arrived. It was from her husband, John.'],['J',"{I'm afraid|a polite way to say “I'm sorry to tell you”|ˌaɪm əˈfreɪd} I've got some sad news."]],q:['What does Violet understand from this letter?',['Helen is angry with her.','Helen has moved.','Helen has died.'],2,'The story never says it directly. The missing card, John\'s letter and the “sad news” tell us.']},
+{a:'Violet in a spring garden with a bundle of letters',t:[['V',"For fifty years, Helen and I were part of each other's lives. Every time the post arrives, I think of her. I'm so {glad|happy|ɡlæd} we met."]]}];
 const CAP=['1946: Violet writes to find a pen friend','A letter arrives from America','Helen, 16, introduces herself','Violet writes back at night','The family listens to the news','Wedding photos, then baby photos','“I\'ve done it at last!”','Violet flies to America','About 1984: they meet at the airport','Tomatoes, a roast and laughter','Dennis phones; Violet misses home','Helen is saving for a trip to Britain','January: a letter from John','About 50 years of friendship to remember'];
 const ROUNDS=[[0,5,'The first letters'],[5,9,'Growing up and meeting'],[9,14,'Together, and after']];
 const SHUF=[[3,0,4,2,1],[8,5,7,6],[12,10,13,9,11]];
@@ -153,7 +153,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window
 const stamp=k=>{if(!S.done[k]){S.done[k]=1}save();nav();cert()};
 const view=()=>{const h=location.hash.slice(1);return VIEWS.some(v=>v[0]===h)?h:'start'};
 function nav(){const c=view();$('nav').innerHTML=VIEWS.map(([k,n])=>`<a href="#${k}" class="${S.done[k]?'done':''}" ${c===k?'aria-current="step"':''}>${S.done[k]?'✓ ':''}${n}</a>`).join('')}
-function show(){stop();$('word').hidden=true;VIEWS.forEach(([k])=>$('v-'+k).hidden=k!==view());nav();scrollTo(0,0)}
+function show(){stop();closeWord();VIEWS.forEach(([k])=>$('v-'+k).hidden=k!==view());nav();scrollTo(0,0)}
 const nextLink=(k,n)=>` <a href="#${k}">${n}</a>`;
 
 // speech
@@ -161,9 +161,10 @@ const synth=window.speechSynthesis;
 const tape=new Audio();
 function play(rate){stop();tape.src=`voice-${String(S.i+1).padStart(2,'0')}.mp3`;tape.playbackRate=tape.defaultPlaybackRate=rate;tape.play().catch(()=>{if(tape.error)speak(lines(),rate*.9)})}
 function stop(){tape.pause();try{$('film').contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','https://www.youtube-nocookie.com')}catch(e){}try{synth?.cancel()}catch(e){}}
-function speak(lines,rate){if(!synth)return;stop();const vs=synth.getVoices();for(const [w,t] of lines){const u=new SpeechSynthesisUtterance(t),l=w==='V'?'en-GB':'en-US';u.lang=l;u.rate=rate;u.pitch=w==='J'?.7:w==='H'?1.1:1;const v=vs.find(x=>x.lang.replace('_','-')===l);if(v)u.voice=v;synth.speak(u)}}
+function speak(lines,rate){if(!synth)return;stop();const vs=synth.getVoices();for(const [w,t] of lines){const u=new SpeechSynthesisUtterance(t),l=w==='V'?'en-GB':'en-US';u.lang=l;u.rate=rate;u.pitch=w==='J'?.7:w==='H'?1.1:1;const v=vs.find(x=>x.lang.replace('_','-')===l)||vs.find(x=>/^en/i.test(x.lang));if(v)u.voice=v;synth.speak(u)}}
 const plain=s=>s.replace(/\{([^|]+)\|[^}]+\}/g,'$1');
 if(!synth)$('w-say').hidden=true;
+synth?.getVoices();
 
 // votes
 function votes(id,k){$(id).innerHTML=VOTES.map((t,i)=>`<div class="vote"><p>${t}</p><div class="row">${[1,2,3,4].map(n=>`<button data-i="${i}" data-n="${n}" aria-label="${n}: ${t}" aria-pressed="${S[k][i]===n}">${n}</button>`).join('')}${k==='a'&&S.b[i]?`<span>Before: ${S.b[i]}</span>`:''}</div></div>`).join('')}
@@ -173,18 +174,30 @@ vote('before','b');vote('after','a');
 // story
 const NAME={V:'Violet',H:'Helen',J:'John'};
 function story(){const i=S.i,s=STORY[i];$('pic').src=`scene-${String(i+1).padStart(2,'0')}.jpg`;$('pic').alt=s.a;$('pb').style.width=(i+1)/14*100+'%';$('count').textContent=`Scene ${i+1} of 14`;
-$('text').innerHTML=s.t.map(([w,t])=>`<p><span class="who">${NAME[w]}:</span> ${t.replace(/\{([^|]+)\|([^}]+)\}/g,'<button class="w" data-m="$2">$1</button>')}</p>`).join('');
+$('text').innerHTML=s.t.map(([w,t])=>`<p><span class="who">${NAME[w]}:</span> ${t.replace(/\{([^|]+)\|([^|]+)\|([^}]+)\}/g,'<button class="w" data-m="$2" data-p="$3" aria-haspopup="dialog">$1</button>')}</p>`).join('');
 const q=s.q,g=S.ans[i];$('q').hidden=!q;const ok=!q||(g!==undefined&&(q[2]<0||g===q[2]));
 if(q)$('q').innerHTML=`<p>${q[0]}</p><div class="opts">${q[1].map((o,n)=>`<button data-n="${n}" class="${g===n?(q[2]<0||n===q[2]?'good':'bad'):''}">${o}</button>`).join('')}</div><p class="msg" role="status">${g===undefined?'':ok?(q[2]<0?'Good idea. ':'Yes! ')+q[3]:'Not quite. Read the lines again and try another answer.'}</p>`;
 $('prev').disabled=!i;$('next').disabled=!ok;$('next').textContent=i===13?'Finish the story':'Next'}
 $('q').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.ans[S.i]=+b.dataset.n;save();story();$('q').querySelector(`[data-n="${b.dataset.n}"]`).focus()};
-const move=d=>{stop();$('word').hidden=true;if(d>0&&S.i===13){stamp('story');S.i=0;save();story();location.hash='order';return}S.i=Math.max(0,Math.min(13,S.i+d));save();story();$('v-story').scrollIntoView()};
+const move=d=>{stop();closeWord();if(d>0&&S.i===13){stamp('story');S.i=0;save();story();location.hash='order';return}S.i=Math.max(0,Math.min(13,S.i+d));save();story();$('v-story').scrollIntoView()};
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 const lines=()=>STORY[S.i].t.map(([w,t])=>[w,plain(t)]);
 $('say').onclick=()=>play(1);$('slow').onclick=()=>play(.75);
-let word='';$('text').onclick=e=>{const b=e.target.closest('.w');if(!b)return;word=b.textContent;$('w-text').textContent=`${word}: ${b.dataset.m}`;$('word').hidden=false};
-$('w-say').onclick=()=>speak([['V',word]],.8);$('w-close').onclick=()=>$('word').hidden=true;
-addEventListener('keydown',e=>{if(e.key==='Escape')$('word').hidden=true});
+// word card: opens on hover (mouse), tap or keyboard; a click keeps it open
+const card=$('word');let word='',from=null,kept=false,wait=0;
+function openWord(b,keep){clearTimeout(wait);if(from!==b||card.hidden){closeWord();from=b;word=b.textContent;$('w-name').textContent=word;$('w-ipa').textContent=`/${b.dataset.p}/`;$('w-text').textContent=b.dataset.m;b.classList.add('on');card.hidden=false;
+const r=b.getClientRects()[0],w=card.offsetWidth,h=card.offsetHeight,vw=document.documentElement.clientWidth,top=r.bottom+8+h>innerHeight&&r.top-8-h>0?r.top-8-h:r.bottom+8;card.style.left=scrollX+Math.max(12,Math.min(r.left,vw-w-12))+'px';card.style.top=scrollY+top+'px'}kept=keep||kept}
+function closeWord(){clearTimeout(wait);from?.classList.remove('on');from=null;kept=false;card.hidden=true}
+const later=()=>{clearTimeout(wait);if(!kept)wait=setTimeout(closeWord,300)};
+$('text').onpointerover=e=>{const b=e.target.closest('.w');if(b&&e.pointerType==='mouse'&&!(kept&&from!==b))openWord(b,false)};
+$('text').onpointerout=e=>{if(e.pointerType==='mouse'&&e.target.closest('.w'))later()};
+card.onpointerenter=()=>clearTimeout(wait);card.onpointerleave=e=>{if(e.pointerType==='mouse')later()};
+$('text').onclick=e=>{const b=e.target.closest('.w');if(!b)return;openWord(b,true);if(e.detail===0)$('w-say').focus()};
+$('w-say').onclick=()=>{kept=true;speak([['V',word]],.8)};
+const back=()=>{const b=from;closeWord();b?.focus()};$('w-close').onclick=back;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!card.hidden)back()});
+addEventListener('pointerdown',e=>{if(!card.hidden&&!e.target.closest('#word,.w'))closeWord()});
+addEventListener('resize',closeWord);
 
 // timeline
 const li=n=>`<li><img src="scene-${String(n+1).padStart(2,'0')}.jpg" width="1200" height="675" alt=""><span>${CAP[n]}</span></li>`;
