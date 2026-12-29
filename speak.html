@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Say it with feeling</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;800&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10202e);--ink:light-dark(#152736,#eef4f8);--soft:light-dark(#e6eff6,#1b3346);--line:light-dark(#8fa9bc,#4d6b80);--blue:#1f4a6b;--red:light-dark(#b32d22,#ff8d7e);--ok:light-dark(#1c6b45,#7fd9a9)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",Verdana,sans-serif}
+.air{height:12px;background:repeating-linear-gradient(120deg,#b32d22 0 22px,#fff 22px 38px,#2c6793 38px 60px,#fff 60px 76px)}
+main{max-width:820px;margin:auto;padding:24px max(16px,4vw) 60px}
+h1{font:400 clamp(32px,7vw,46px)/1.08 "Young Serif",Georgia,serif;margin:0 0 .4em}h2{font:400 26px/1.15 "Young Serif",Georgia,serif;margin:1.6em 0 .4em}p{margin:0 0 .8em}
+img{display:block;width:100%;height:auto}a{color:var(--red);font-weight:800}
+button,select{font:700 16px/1.25 "Nunito Sans",Verdana,sans-serif;min-height:44px;padding:9px 16px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+#mic{background:#b32d22;border-color:#b32d22;color:#fff;font-size:18px;padding:12px 22px}#mic.on{background:var(--blue);border-color:var(--blue)}
+#mood{font:400 24px/1.2 "Young Serif",Georgia,serif;margin:18px 0 4px}#line{font-size:clamp(22px,5vw,28px);line-height:2.7;margin:10px 0 6px}#line button{position:relative}#line button{font:inherit;min-height:0;padding:0 2px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:inherit}
+#line .yes{color:var(--ok);border-color:var(--ok)}#line .no{color:var(--red);border-bottom:3px dashed var(--red)}
+.box{background:var(--soft);padding:14px 16px;margin:14px 0}.box p:last-child{margin:0}#msg{font-weight:700;min-height:1.6em}
+.bar{height:8px;background:var(--soft)}.bar i{display:block;height:100%;width:0;background:#b32d22}
+#list{padding:0;list-style:none}#list li{border-bottom:1px solid var(--line)}#list button{width:100%;border:0;border-radius:0;display:grid;grid-template-columns:1fr auto;gap:12px;text-align:left;font-weight:400;background:none}#list b{color:var(--ok)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="air"></div>
+<main>
+<h1>Say it with feeling</h1>
+<p>Ten sentences from the story, ten different feelings. <b>Higher words mean a higher voice.</b> Listen, copy the melody, then read aloud.</p>
+<div class="box" id="nope" hidden><p><b>Speech recognition doesn't work in this browser.</b> Open this page in Google Chrome or Microsoft Edge. If you opened it inside Facebook or another app, choose “Open in browser”. You can still listen and repeat here.</p></div>
+<div class="bar"><i id="pb"></i></div>
+<div class="row"><span id="count"></span></div>
+<img id="pic" width="1200" height="675" alt="">
+<p id="mood"></p><p id="how"></p><p id="line"></p>
+<div class="row"><button id="listen">Listen</button><button id="slow">Listen slowly</button><button id="mic">Read aloud</button></div>
+<p id="msg" role="status"></p>
+<div class="box" id="res" hidden><p id="heard"></p><p id="tip"></p></div>
+<div class="row"><button id="prev">Back</button><button id="next">Next sentence</button>
+<label>My accent <select id="acc"><option value="en-GB">British English</option><option value="en-US">American English</option></select></label></div>
+
+<h2>My results</h2>
+<p id="sum"></p><div class="row"><button id="copy">Copy my results for my teacher</button><button id="clear">Clear my results</button></div><p id="cmsg" role="status"></p>
+<ul id="list"></ul>
+
+<h2>Good to know</h2>
+<p>The colours show whether your words are <b>understood</b>. They do not check your melody: listen, compare and trust your ear, or ask a partner. It is not a perfect judge. A noisy room, a weak microphone or a name can lower the result, and a good result doesn't mean every sound is perfect.</p>
+<p>When you press “Read aloud”, your browser may send your voice to its maker (for example Google or Microsoft) to turn it into text. This page does not record or keep your voice. Your results stay on this device.</p>
+<p><a href="index.html">Back to the story and activities</a></p>
+</main>
+<script>
+{
+// scene, speaker, sentence, start and end in that scene's recording
+const LINES=[[2, "V", "Then, at last, a letter arrived from America!", 5.22, 8.63, "Excited", "Wait a little after “at last”. Then let your voice jump up high on “America!”", [11, 9, 14, 7, 16, 3, 10, 19]], [5, "V", "Soon we were writing all the time, about work, boyfriends and dances.", 0.43, 5.32, "Giving a list", "Go up on “work”, stay up on “boyfriends”, then come down at the end of “dances”.", [11, 12, -1, -1, 8, 4, -3, -5, 3, 2, 1, 6]], [7, "V", "Thirty-eight years of letters, and we had never met!", 5.25, 8.72, "Surprised", "Come down on “letters”. Then climb, and finish high on “met!”", [11, 4, -3, -1, 6, 10, 11, 13, 14]], [7, "V", "So I wrote to her: I've done it at last!", 8.97, 12.3, "Proud and happy", "Start calmly and go down to “her”. Then jump up high: “I've done it at last!”", [-4, 6, 13, -3, -8, 10, 16, 10, 8, 18]], [8, "V", "I was so nervous, and so excited.", 3.51, 6.7, "Nervous and excited", "Make “so” strong both times. The second “so” is higher than the first.", [-2, -4, 3, 1, 2, 13, 10]], [9, "V", "Helen? We hugged each other.", 5.93, 8.44, "Asking, then telling", "“Helen?” is a question, so your voice goes up. Then come down slowly to “other”.", [8, 11, 14, 7, -5]], [9, "V", "We couldn't believe it!", 8.41, 10.28, "Amazed", "This is the highest sentence in the story. Go very high on “couldn't believe”. Start “it!” high too, then let it fall.", [17, 21, 18, 22]], [12, "H", "Until then, it's back to pen and paper!", 4.51, 7.12, "Cheerful", "Go low on “it's”, then climb and stay up, and fall at the end of “paper!”", [6, 11, -7, -1, 12, 6, 14, 11]], [13, "V", "But no card came back.", 3.23, 5.24, "Worried", "Now the opposite: keep your voice low and flat. No jumps.", [1, 1, 1, -1, 2]], [13, "J", "I'm afraid I've got some sad news.", 10.53, 13.3, "Sad and serious", "Speak slowly. Start low and go lower and lower to “news”.", [4, 4, 4, 0, -3, -4, -3]]];
+const $=i=>document.getElementById(i),KEY='penfriends-speak2',SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let S={i:0,best:{},acc:'en-GB'};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+// make written and recognised forms comparable
+const SAME={"i'm":'i am',"i'd":'i would',"i've":'i have',"it's":'it is',"couldn't":'could not','16':'sixteen','38':'thirty eight','50':'fifty','3':'three','1':'one',mom:'mum',gray:'grey',airplane:'plane',ad:'advert',grandkids:'grandchildren',wanna:'want to'};
+const parts=w=>{w=w.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9'\- ]/g,'').replace(/-/g,' ');return w.split(/\s+/).filter(Boolean).flatMap(x=>(SAME[x]||x).split(' ')).map(x=>x.replace(/'/g,''))};
+function compare(text,heard){
+ const words=text.split(' '),t=[];words.forEach((w,k)=>parts(w).forEach(p=>t.push([p,k])));
+ const h=heard.split(/\s+/).flatMap(parts),n=t.length,m=h.length,L=Array.from({length:n+1},()=>Array(m+1).fill(0));
+ for(let a=n-1;a>=0;a--)for(let b=m-1;b>=0;b--)L[a][b]=t[a][0]===h[b]?1+L[a+1][b+1]:Math.max(L[a+1][b],L[a][b+1]);
+ const hit=Array(n).fill(false);let a=0,b=0;while(a<n&&b<m){if(t[a][0]===h[b]){hit[a]=true;a++;b++}else if(L[a+1][b]>=L[a][b+1])a++;else b++}
+ const ok=words.map((w,k)=>t.every((x,j)=>x[1]!==k||hit[j]));
+ return{ok,score:Math.round(100*ok.filter(Boolean).length/words.length),heard};
+}
+
+const tape=new Audio();let stopAt=0,rec=null,listening=false;
+tape.ontimeupdate=()=>{if(stopAt&&tape.currentTime>=stopAt)tape.pause()};
+function play(rate){stopMic();const [n,,,a,b]=LINES[S.i],src=`voice-${String(n).padStart(2,'0')}.mp3`;stopAt=b;const go=()=>{tape.currentTime=a;tape.playbackRate=rate;tape.play().catch(()=>$('msg').textContent='The recording could not play. Check your sound and try again.')};
+ if(tape.dataset.src===src&&tape.readyState)go();else{tape.dataset.src=src;const put=u=>{if(tape.dataset.src!==src)return;tape.onloadedmetadata=go;tape.src=u;tape.load()};fetch(src).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>put(URL.createObjectURL(b))).catch(()=>put(src))}}
+function sayWord(w){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w.replace(/[^\w'’-]/g,''));u.lang=S.acc;u.rate=.75;speechSynthesis.speak(u)}
+
+function line(ok){$('line').innerHTML=LINES[S.i][2].split(' ').map((w,k)=>`<button class="${ok?(ok[k]?'yes':'no'):''}" style="bottom:${LINES[S.i][7][k]}px" data-w="${w.replace(/"/g,'')}" aria-label="${w.replace(/"/g,'')}${ok?(ok[k]?', understood':', not understood'):''}">${w}</button>`).join(' ')}
+function show(){stopMic();tape.pause();const [n]=LINES[S.i];$('pic').src=`scene-${String(n).padStart(2,'0')}.jpg`;$('count').textContent=`Sentence ${S.i+1} of ${LINES.length}`;$('pb').style.width=(S.i+1)/LINES.length*100+'%';line();$('mood').textContent=LINES[S.i][5];$('how').textContent=LINES[S.i][6];$('res').hidden=true;$('msg').textContent='';$('prev').disabled=!S.i;$('next').disabled=S.i===LINES.length-1}
+function results(){const k=Object.keys(S.best),avg=k.length?Math.round(k.reduce((a,x)=>a+S.best[x],0)/k.length):0;$('sum').textContent=k.length?`You have read ${k.length} of ${LINES.length} sentences. On average, ${avg}% of your words were understood.`:'Your best result for each sentence will appear here.';$('copy').disabled=$('clear').disabled=!k.length;$('list').innerHTML=k.sort((a,b)=>a-b).map(x=>`<li><button data-i="${x}"><span>${LINES[x][2]}</span><b>${S.best[x]}%</b></button></li>`).join('')}
+
+function stopMic(){if(rec&&listening){try{rec.abort()}catch(e){}}idle()}
+function idle(){listening=false;$('mic').classList.remove('on');$('mic').textContent='Read aloud'}
+const ERR={'not-allowed':'The microphone is blocked. Allow it for this page in your browser, then try again.','service-not-allowed':'Speech recognition is blocked here. Open this page in Chrome or Edge.','no-speech':"I didn't hear anything. Move closer to the microphone and try again.",'audio-capture':'No microphone was found.',network:'Speech recognition needs the internet. Check your connection.'};
+function start(){
+ tape.pause();window.speechSynthesis?.cancel();const text=LINES[S.i][2],r=rec=new SR(),said=[];let got=false,failed=false;
+ r.lang=S.acc;r.continuous=false;r.interimResults=false;r.maxAlternatives=3;
+ r.onresult=e=>{for(let k=e.resultIndex;k<e.results.length;k++)said[k]=[...e.results[k]].map(x=>x.transcript);got=true};
+ r.onerror=e=>{failed=true;if(e.error!=='aborted'&&r===rec)$('msg').textContent=ERR[e.error]||'Something went wrong. Please try again.'};
+ r.onend=()=>{if(r!==rec||!listening)return;idle();if(got){const joined=[0,1,2].map(a=>said.filter(Boolean).map(x=>x[a]||x[0]).join(' '));mark(joined.map(h=>compare(text,h)).sort((a,b)=>b.score-a.score)[0])}else if(!failed)$('msg').textContent=ERR['no-speech']};
+ listening=true;$('mic').classList.add('on');$('mic').textContent='Listening… tap when you finish';$('msg').textContent='Read the sentence now.';$('res').hidden=true;line();
+ try{r.start()}catch(e){idle();$('msg').textContent='Please wait a moment and try again.'}
+}
+function mark(c){
+ line(c.ok);const bad=LINES[S.i][2].split(' ').filter((w,k)=>!c.ok[k]);S.best[S.i]=Math.max(S.best[S.i]||0,c.score);save();results();
+ $('msg').textContent=c.score===100?'Excellent! Every word was understood.':c.score>=80?`Very good: ${c.score}% of your words were understood.`:c.score>=50?`Good start: ${c.score}% of your words were understood.`:`${c.score}% of your words were understood. Listen once more and read slowly.`;
+ $('heard').textContent='The computer heard: “'+c.heard.trim()+'”';$('tip').textContent=bad.length?'Tap a red word to hear it, say it three times, then read the sentence again.':'Now the feeling: listen again. Did your voice go up and down in the same places?';$('res').hidden=false}
+
+$('mic').onclick=()=>{if(listening){$('mic').textContent='Checking…';try{rec.stop()}catch(e){idle()}}else start()};
+$('listen').onclick=()=>play(1);$('slow').onclick=()=>play(.75);
+$('line').onclick=e=>{const b=e.target.closest('button');if(b&&!listening)sayWord(b.dataset.w)};
+$('prev').onclick=()=>{S.i--;save();show()};$('next').onclick=()=>{S.i++;save();show()};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.i=+b.dataset.i;save();show();scrollTo(0,0)};
+$('acc').onchange=e=>{S.acc=e.target.value;save()};
+$('copy').onclick=()=>{const t='A Friend I Could Never Forget: say it with feeling\n'+$('sum').textContent+'\n'+Object.keys(S.best).sort((a,b)=>a-b).map(x=>`${S.best[x]}%  ${LINES[x][2]}`).join('\n');navigator.clipboard?.writeText(t).then(()=>$('cmsg').textContent='Copied. Paste it in a message to your teacher.',()=>$('cmsg').textContent='Copying did not work. Take a screenshot instead.')};
+let sure=false;$('clear').onclick=()=>{if(!sure){sure=true;$('clear').textContent='Tap again to delete';return}sure=false;$('clear').textContent='Clear my results';S.best={};save();results()};
+if(!SR){$('nope').hidden=false;$('mic').hidden=true}
+S.i=Math.min(Math.max(0,S.i|0),LINES.length-1);$('acc').value=S.acc;show();results();
+}
+</script>
+</body>
+</html>
